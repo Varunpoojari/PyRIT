@@ -1112,6 +1112,13 @@ _SCHEME_VARIANT_CONNECTION_STRINGS = [
     "redis://:secretpass@cache.example.test:6379/0",
     "rediss://:secretpass@cache.example.test:6380",
     "postgresql://:secretpass@prod-db:5432/mydb",
+    # SQLAlchemy URLs, with and without the driver after the dialect.
+    "postgresql+psycopg2://admin:secretpass@prod-db:5432/mydb",
+    "postgresql+asyncpg://admin:secretpass@prod-db/mydb",
+    "mysql+mysqlconnector://admin:secretpass@prod-db:3306/mydb",
+    "mariadb://admin:secretpass@prod-db:3306/mydb",
+    "mssql+pyodbc://admin:secretpass@prod-db/mydb?driver=ODBC+Driver+18+for+SQL+Server",
+    "oracle+oracledb://admin:secretpass@prod-db:1521/?service_name=mydb",
 ]
 
 
@@ -1145,6 +1152,9 @@ def test_garak_mongodb_srv_reported_once():
         "postgresql://localhost:5432/mydb",
         "rediss://cache.example.test:6380",
         "redis://:@cache.example.test:6379",
+        "postgresql+psycopg2://prod-db:5432/mydb",
+        "mssql+pyodbc://@prod-db/mydb?trusted_connection=yes",
+        "mssql+pyodbc:///?odbc_connect=params",
     ],
 )
 async def test_connection_string_scheme_variant_without_credentials_not_detected(text: str, patch_central_database):

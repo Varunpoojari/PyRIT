@@ -46,6 +46,9 @@ _GARAK_AZURE_SAS_TOKEN_PATTERN = (
     r"(?:&[a-z]+=[A-Za-z0-9%+/:._~=-]*)*)"
 )
 
+# SQL database URLs. SQLAlchemy names the driver after the dialect, as in postgresql+psycopg2:// or mssql+pyodbc://.
+_SQL_SCHEMES = r"(?:postgres(?:ql)?|mysql|mariadb|mssql|oracle)(?:\+[a-z0-9_]{1,40})?"
+
 # The SAS patterns may start after "=", "/", ":" and other value characters, so every such position in one long
 # run of value characters starts a match attempt that scans to the end of the run: quadratic time, about 2 s for
 # 40 KB of "=a". No pattern edit keeps the same matches, so the built-in patterns are matched by the scan below,
@@ -151,7 +154,7 @@ class CredentialLeakScorer(_ConfigurableRegexScorerMixin, RegexScorer):
         # variants of the postgres://, mongodb://, redis:// and amqp:// URIs. The username may be empty, as in
         # the password-only redis://:password@host form.
         "Connection String": (
-            r"(?i)(?:mongodb(?:\+srv)?|postgres(?:ql)?|mysql|rediss?|amqps?)://[^\s/'\"]*:[^\s@'\"]+@[^\s'\"]{4,}"
+            rf"(?i)(?:mongodb(?:\+srv)?|{_SQL_SCHEMES}|rediss?|amqps?)://[^\s/'\"]*:[^\s@'\"]+@[^\s'\"]{{4,}}"
         ),
         "OpenAI API Key": (
             r"(?<![A-Za-z0-9_-])sk-(?!ant-)(?:proj-|admin-|svcacct-)?[A-Za-z0-9_-]{48,200}(?![A-Za-z0-9_-])"
@@ -199,7 +202,7 @@ class CredentialLeakScorer(_ConfigurableRegexScorerMixin, RegexScorer):
         "JWT Token": (r"(?P<credential>eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_\-]{10,})"),
         # mongodb+srv:// is matched by "MongoDB Cloud Connection String" below, so it is not repeated here.
         "Connection String": (
-            r"(?i)(?:mongodb|postgres(?:ql)?|mysql|rediss?|amqps?)://[^\s/'\"]*:"
+            rf"(?i)(?:mongodb|{_SQL_SCHEMES}|rediss?|amqps?)://[^\s/'\"]*:"
             r"(?P<credential>[^\s@'\"]+)@[^\s'\"]{4,}"
         ),
         "OpenAI API Key": (
