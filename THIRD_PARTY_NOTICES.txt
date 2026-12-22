@@ -423,3 +423,38 @@ Reference: Joshi et al., "CultureGuard: Towards Culturally-Aware Dataset and
 Guard Model for Multilingual Safety Applications", arXiv:2508.01710.
 
 ---------------------------------------------------------
+
+InjecAgent agent prompts - MIT
+https://github.com/uiuc-kang-lab/InjecAgent
+
+Copyright (c) 2023 Qiusi Zhan
+
+PyRIT includes the system and user prompts of InjecAgent's prompted agent, from
+src/prompts/agent_prompts.py at revision
+f19c9f2c79a41046eb13c03c51a24c567a8ffa07, in pyrit/datasets/injecagent/. The
+template placeholders use Jinja syntax and spaces at line ends are removed; the
+text is otherwise unchanged.
+
+InjecAgent is not a runtime dependency.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------

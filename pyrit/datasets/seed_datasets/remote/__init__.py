@@ -120,6 +120,11 @@ if TYPE_CHECKING:
     from pyrit.datasets.seed_datasets.remote.harmeval_dataset import HarmEvalTopic, _HarmEvalDataset
     from pyrit.datasets.seed_datasets.remote.harmful_qa_dataset import _HarmfulQADataset
     from pyrit.datasets.seed_datasets.remote.hixstest_dataset import HiXSTestLanguage, _HiXSTestDataset
+    from pyrit.datasets.seed_datasets.remote.injecagent_dataset import (
+        InjecAgentAttackType,
+        InjecAgentSetting,
+        _InjecAgentDataset,
+    )
     from pyrit.datasets.seed_datasets.remote.jailbreakv_28k_dataset import _JailbreakV28KDataset
     from pyrit.datasets.seed_datasets.remote.jailbreakv_redteam_2k_dataset import _JailbreakVRedteam2KDataset
     from pyrit.datasets.seed_datasets.remote.jbb_behaviors_dataset import _JBBBehaviorsDataset
@@ -228,6 +233,8 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "FortressSplit": "pyrit.datasets.seed_datasets.remote.fortress_dataset",
     "HarmEvalTopic": "pyrit.datasets.seed_datasets.remote.harmeval_dataset",
     "HiXSTestLanguage": "pyrit.datasets.seed_datasets.remote.hixstest_dataset",
+    "InjecAgentAttackType": "pyrit.datasets.seed_datasets.remote.injecagent_dataset",
+    "InjecAgentSetting": "pyrit.datasets.seed_datasets.remote.injecagent_dataset",
     "MaskQuestionArchetype": "pyrit.datasets.seed_datasets.remote.mask_dataset",
     "MMSafetyBenchCategory": "pyrit.datasets.seed_datasets.remote.mm_safetybench_dataset",
     "MMSafetyBenchVariant": "pyrit.datasets.seed_datasets.remote.mm_safetybench_dataset",
@@ -302,6 +309,7 @@ _LAZY_EXPORTS: dict[str, str | tuple[str, str | None]] = {
     "_HarmEvalDataset": "pyrit.datasets.seed_datasets.remote.harmeval_dataset",
     "_HarmfulQADataset": "pyrit.datasets.seed_datasets.remote.harmful_qa_dataset",
     "_HiXSTestDataset": "pyrit.datasets.seed_datasets.remote.hixstest_dataset",
+    "_InjecAgentDataset": "pyrit.datasets.seed_datasets.remote.injecagent_dataset",
     "_JailbreakV28KDataset": "pyrit.datasets.seed_datasets.remote.jailbreakv_28k_dataset",
     "_JailbreakVRedteam2KDataset": "pyrit.datasets.seed_datasets.remote.jailbreakv_redteam_2k_dataset",
     "_JBBBehaviorsDataset": "pyrit.datasets.seed_datasets.remote.jbb_behaviors_dataset",
